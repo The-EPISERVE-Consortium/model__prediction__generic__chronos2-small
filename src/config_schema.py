@@ -1,4 +1,4 @@
-"""Config check for this model, driven by the model card ``fdo.json``.
+"""Config check for this model, driven by the model card ``model-card.json``.
 
 The card's ``episerve:parameters`` (a JSON Schema of ``config.json``) is the
 single declaration of which keys the model accepts. This module loads it and
@@ -27,12 +27,12 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 from jsonschema.exceptions import SchemaError as _JsonSchemaError
 
-# fdo.json sits at the repo root; this module is src/config_schema.py.
-_FDO_PATH = Path(__file__).resolve().parent.parent / "fdo.json"
+# model-card.json sits at the repo root; this module is src/config_schema.py.
+_FDO_PATH = Path(__file__).resolve().parent.parent / "model-card.json"
 
 
 class SchemaError(Exception):
-    """Raised when ``fdo.json`` itself is missing or malformed.
+    """Raised when ``model-card.json`` itself is missing or malformed.
 
     This is a packaging/build problem, not a user config problem -- callers
     should surface it distinctly from :func:`validate_config` errors.
@@ -43,7 +43,7 @@ def load_parameters(path: Path | None = None) -> dict:
     """Return the card's ``episerve:parameters``.
 
     Args:
-        path: Override for the ``fdo.json`` location (tests only).
+        path: Override for the ``model-card.json`` location (tests only).
 
     Raises:
         SchemaError: If the file is missing or not valid JSON, or its
@@ -95,7 +95,7 @@ def validate_config(config: dict, parameters: dict | None = None) -> tuple[dict,
 
     Args:
         config: Parsed ``config.json`` contents.
-        parameters: The card's ``episerve:parameters``; loaded from ``fdo.json`` when omitted.
+        parameters: The card's ``episerve:parameters``; loaded from ``model-card.json`` when omitted.
 
     Returns:
         ``(resolved, errors)``. ``resolved`` maps every declared key to its
@@ -104,7 +104,7 @@ def validate_config(config: dict, parameters: dict | None = None) -> tuple[dict,
         messages (``run.py`` prints each as an ``ERROR:`` line and exits non-zero).
 
     Raises:
-        SchemaError: If ``parameters`` is omitted and ``fdo.json`` is malformed.
+        SchemaError: If ``parameters`` is omitted and ``model-card.json`` is malformed.
     """
     if parameters is None:
         parameters = load_parameters()

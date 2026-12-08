@@ -1,6 +1,6 @@
 """Tests for src/config_schema.py and the model card's parameter declaration.
 
-Doubles as the CI lint for fdo.json: a malformed or drifted fdo.json fails
+Doubles as the CI lint for model-card.json: a malformed or drifted model-card.json fails
 these tests, which run inside the built image in CI.
 """
 
@@ -26,7 +26,7 @@ import model  # noqa: E402
 from config_schema import SchemaError, load_parameters, validate_config  # noqa: E402
 
 
-# --- fdo.json parses and declares the expected parameters --------------------
+# --- model-card.json parses and declares the expected parameters --------------------
 
 def test_fdo_json_declares_the_three_params():
     assert list(load_parameters()["properties"]) == ["history_length", "prediction_length", "prediction_offset"]
@@ -120,7 +120,7 @@ def test_multiple_errors_are_all_reported():
     assert len(errors) == 2
 
 
-# --- load_parameters: fdo.json lint ---------------------------------------------
+# --- load_parameters: model-card.json lint ---------------------------------------------
 
 @pytest.mark.parametrize("card", [
     {},                                                           # no parameters
@@ -129,7 +129,7 @@ def test_multiple_errors_are_all_reported():
     {"episerve:parameters": {"type": "object", "properties": {"x": {"type": "integer"}}, "required": "x"}},  # bad schema
 ])
 def test_load_parameters_rejects_malformed_card(tmp_path, card):
-    bad = tmp_path / "fdo.json"
+    bad = tmp_path / "model-card.json"
     bad.write_text(json.dumps(card))
     with pytest.raises(SchemaError):
         load_parameters(bad)
@@ -141,7 +141,7 @@ def test_load_parameters_rejects_missing_file(tmp_path):
 
 
 def test_load_parameters_rejects_invalid_json(tmp_path):
-    bad = tmp_path / "fdo.json"
+    bad = tmp_path / "model-card.json"
     bad.write_text("{ not json")
     with pytest.raises(SchemaError):
         load_parameters(bad)

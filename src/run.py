@@ -30,12 +30,12 @@ except json.JSONDecodeError as exc:
     sys.exit(1)
 
 # Validate config.json against the model card's episerve:parameters in
-# fdo.json: required keys, types, bounds, no unknown keys. Defaults for
+# model-card.json: required keys, types, bounds, no unknown keys. Defaults for
 # omitted optional keys come from the card too.
 try:
     resolved, config_errors = validate_config(config)
 except SchemaError as exc:
-    print(f"ERROR: model card (fdo.json) parameters are invalid: {exc}", file=sys.stderr)
+    print(f"ERROR: model card (model-card.json) parameters are invalid: {exc}", file=sys.stderr)
     sys.exit(1)
 
 if config_errors:

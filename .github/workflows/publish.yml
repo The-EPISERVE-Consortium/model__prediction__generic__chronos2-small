@@ -16,12 +16,14 @@ env:
 
 jobs:
   model-card:
-    # Checks fdo.json against the EPISERVE model-card spec. Kept separate from
+    # Checks model-card.json against the EPISERVE model-card spec. Kept separate from
     # build-and-test: an invalid card does not stop the image from publishing.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: The-EPISERVE-Consortium/episerve_specs@v0.9.0
+      - uses: The-EPISERVE-Consortium/episerve_specs@v0.18.2
+        with:
+          files: model-card.json
 
   build-and-test:
     runs-on: ubuntu-latest
